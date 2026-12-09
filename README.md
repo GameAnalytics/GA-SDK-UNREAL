@@ -22,30 +22,29 @@ If you have any issues or feedback regarding the SDK, please contact our friendl
 
 There are two ways of using the GameAnalytics plugin inside your C++ code:
 
-- directly using an instance of an `UGameAnalytics` object
+- through the `UGameAnalytics` singleton
 - using the `IAnalyticsProvider` interface
 
 The former will provide all the plugin features, including remote configurations and performance tracking. The `IAnalyticsProvider` will provide an easier integration inside Unreal, but will only expose limited features.
 
 Due to the inner workings of the module the `IAnalyticsProvider` will retrieve its settings from `Project Settings -> Plugins -> GameAnalytics`. While using `UGameAnalytics` directly will require you to manually call the setup functions (either from C++ or Blueprints).
 
-If you are using the `IAnalyticsInterface`, but desire to enable advanced features of the SDK, you can safely mix calls from both `IAnalyticsInterface` and `UGameAnalytics` as both are using the same instance inside the module (provided you initialize the SDK only once).
+If you are using the `IAnalyticsInterface`, but desire to enable advanced features of the SDK, you can safely mix calls from both `IAnalyticsInterface` and `UGameAnalytics` as both use the same singleton (provided you initialize the SDK only once).
 
 ### Initialization
 
-The `UGameAnalytics` class provides all plugin functionality. The GameAnalytics module will hold an instance of `UGameAnalytics*`.
+The `UGameAnalytics` class provides all plugin functionality. The plugin owns a single instance of it; never create one yourself, get it with `UGameAnalytics::GetInstance()` (also available as a Blueprint node).
 
-Add the headers to your project:
+Add the header to your project:
 
 ```c++
 #include "GameAnalytics.h"
-#include "GameAnalyticsModule.h"
 ```
 
 Setup and initialize the SDK:
 
 ```c++
-UGameAnalytics* GameAnalytics = FGameAnalyticsModule::Get().GetInstance();
+UGameAnalytics* GameAnalytics = UGameAnalytics::GetInstance();
 
 // enable extra info logging
 GameAnalytics->SetEnabledInfoLog(true);
@@ -104,7 +103,7 @@ GameAnalytics->AddDesignEventWithValue(TEXT("MyEvent"), 200, fields);
 
 ### Performance Tracker
 
-Before initialization (e.g: calling `UGameAnlalytics::Initialize`), you can setup optional performance reporting.
+Before initialization (e.g: calling `UGameAnalytics::Initialize`), you can setup optional performance reporting.
 
 ```c++
 // track boot-time
@@ -127,6 +126,7 @@ GameAnalytics also proivdes a `IAnalyticsProvider` implementation for seamless i
 The `IAnalyticsProvider` interface will retrieve its configuration from `Project Settings -> Plugins -> GameAnalytics` (e.g: game keys, resources, info/verbose log).
 
 ```c++
+#include "GameAnalyticsModule.h"
 
 TSharedPtr<IAnalyticsProvider> AnalyticsProvider = FGameAnalyticsModule::Get().CreateAnalyticsProvider(FGameAnalyticsModule::Delegate());
 
