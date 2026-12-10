@@ -1,6 +1,11 @@
 Changelog
 ---------
 <!--(CHANGELOG_TOP)-->
+**6.3.2**
+* updated C++ dependency to GA C++ v5.4.4: Linux library rebuilt with clang 14 on Ubuntu 22.04 to link against the Unreal Linux toolchain
+* updated iOS dependency to GA iOS v5.2.0: the advertising identifier is removed from queued events whenever the SDK is not allowed to collect it
+* updated Android dependency to GA Android v7.2.2: fixed an out of bounds access in the error event caller lookup when every stack frame belongs to the SDK
+
 **6.3.1**
 * fixed SetEnabledEventSubmission toggling error reporting instead of event submission on desktop platforms
 * fixed ConfigureGameEngineVersion setting the SDK version instead of the engine version

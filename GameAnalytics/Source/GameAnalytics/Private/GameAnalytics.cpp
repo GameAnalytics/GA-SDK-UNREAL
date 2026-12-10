@@ -13,7 +13,7 @@
 #include "Async/Async.h"
 #include "HAL/PlatformProcess.h"
 
-#define GA_VERSION TEXT("6.3.1")
+#define GA_VERSION TEXT("6.3.2")
 
 #if PLATFORM_MAC || PLATFORM_WINDOWS || PLATFORM_LINUX
     #define GA_USE_CPP_SDK 1
